@@ -3,9 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Task Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
+    <main class="task-tracker">
+        <header>
+            <h1> <span>🗒️</span> My Tasks</h1>
+        </header>
+
+        <section class="task-input-grid">
+            <input type="text" placeholder="What do you need to do?" class="text-input js-text-input">
+            <input type="date" class="date-input  js-date-input">
+             <select class="priority-input js-priority-input">
+                <option value="1">High</option>
+                <option value="2">Medium</option>
+                <option value="3">Low</option>
+            </select>
+            <button class="add-btn js-add-btn">Add</button>
+        </section>
+
+        <section class="filter-container">
+            <div class="filters">
+                <button class="all-btn js-all-filter selected">All</button>
+                <button class="active-btn js-active-filter">Active</button>
+                <button class="done-btn js-done-filter">Done</button>
+            </div>
+
+             <div class="task-counter">
+                <div>0 task left</div>
+            </div>
+        </section>
+           
+
+        <section class="task-list">
+            <div class="js-task-list">
+
+            </div>
+        </section>
+
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
