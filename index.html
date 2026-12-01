@@ -9,18 +9,20 @@
 <body>
     <main class="task-tracker">
         <header>
-            <h1> <span>🗒️</span> My Tasks</h1>
+            <h1>My Tasks</h1>
+            <p></p>
         </header>
 
         <section class="task-input-grid">
             <input type="text" placeholder="What do you need to do?" class="text-input js-text-input">
             <input type="date" class="date-input  js-date-input">
              <select class="priority-input js-priority-input">
-                <option value="1">High</option>
-                <option value="2">Medium</option>
-                <option value="3">Low</option>
+                <option value="High">High</option>
+                <option value="Medium">Medium</option>
+                <option value="Low">Low</option>
             </select>
-            <button class="add-btn js-add-btn">Add</button>
+            <button class="add-btn js-add-btn" onclick="
+            addTask()">Add</button>
         </section>
 
         <section class="filter-container">
@@ -36,8 +38,8 @@
         </section>
            
 
-        <section class="task-list">
-            <div class="js-task-list">
+        <section class="tasks-list">
+            <div class="task-list js-task-list">
 
             </div>
         </section>

@@ -27,19 +27,19 @@ display: flex;
   background: white;
 }
 
-header{
+/* header{
     padding-bottom: 6px;
     border-bottom: 2px solid #A6A5A4;
-}
+} */
 
 .task-tracker header h1{
  font-size: 28px;
  font-weight: bold;
 }
 
-span{
+/* span{
     font-size: 22px;
-}
+} */
 
 .task-input-grid{
     display: flex;
@@ -52,18 +52,34 @@ span{
     min-width: 0;
     height:  44px;
     border-radius: 8px;
+    padding: 0px 12px ;
+    font-size: 15px;
+    background: rgb(255, 255, 255);
+    border: 1px solid rgb(221, 225, 223);
+    color: rgb(28, 31, 30);
 }
 
 .task-input-grid .date-input{
     width: 150px;
     height: 44px;
     border-radius: 8px;
+    padding: 0px 12px;
+    font-size: 15px;
+    color: rgb(28, 31, 30);
+    border: 1px solid rgb(221, 225, 223);
+    background: rgb(255, 255, 255);
 }
 
 .priority-input{
     width: 110px;
     height: 44px;
     border-radius: 8px;
+    padding: 0px 12px;
+    font-size: 15px;
+    color: rgb(28, 31, 30);
+    border: 1px solid rgb(221, 225, 223);
+    background: rgb(255, 255, 255);
+
 }
 
 .add-btn{
@@ -76,7 +92,6 @@ span{
     border: none;
     border-radius: 8px;
     cursor: pointer;
-
 }
 
 .add-btn:hover{
@@ -112,4 +127,34 @@ span{
 .selected{
     background-color: #1E6B52;
     color: white;
+}
+
+.completed {
+    text-decoration: line-through;
+}
+
+.task-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #DDE1DF;
+    border-radius: 16px;
+    padding: 39px;
+    height: 44px;
+}
+.sub-task-item{
+    display: flex;
+    align-items: center;
+}
+.task-item2{
+    display: flex;
+    align-items: center;
+    gap: 19px;
+}
+
+.high{
+    background-color: #FCE7D6 ;
+    color: #A4470F;
+    padding: 5px;
+    border-radius: 8px;
 }

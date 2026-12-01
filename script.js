@@ -17,26 +17,31 @@ function renderTask(){
 
     for (let i = 0; i < tasklist.length; i++){
         const taskObject = tasklist[i];
-        const id = taskObject.id;
         const title = taskObject.title;
         const dueDate = taskObject.dueDate;
         const priority = taskObject.priority;
         const done = taskObject.done;
         const html =`
         <div class="task-item">
-        
-        <input type="checkbox" ${done ? 'checked' : ''}>
+         <input type="checkbox" ${done ? 'checked' : ''} class="js-task-checkbox" data-task-id="${taskObject.id}">
+         
+    
 
-        <div class="task-item">
-         <div>${title}</div>
-        
-        <div>${dueDate}</div>
+        <div class="task-details">
+           <div class="${done ? 'completed' : ''}">${title}</div>
+            <div>${dueDate}</div>
         </div>
-       
-        <div>${priority}</div>
+      
+       <div class="task-item2">
+        <div class="high">${priority}</div>
+
+         <div>
+        <button class="edit-btn js-edit-btn">Edit</button>
+        </div>
         
         <div>
-        <button class="task-btn js-delete-btn">DELETE</button>
+        <button class="delete-btn  js-delete-btn">Delete</button>
+        </div>
         </div>
         </div>
         `
@@ -45,4 +50,52 @@ function renderTask(){
     document.querySelector('.js-task-list')
     .innerHTML = taskTrackerHTML;
 
-}
+    document.querySelectorAll('.js-task-checkbox')
+    .forEach((checkbox)=>{
+        checkbox.addEventListener('change', ()=>{
+           const taskId = checkbox.dataset.taskId;
+           for (let i = 0; i < tasklist.length; i++){
+            if(tasklist[i].id === Number(taskId)){
+                tasklist[i].done = checkbox.checked;
+                break;
+            }
+           }
+           renderTask();
+           console.log(tasklist)
+    });
+});
+
+    document.querySelectorAll('.js-delete-btn')
+    .forEach((deleteButton, index)=>{
+        deleteButton.addEventListener('click', ()=>{
+            tasklist.splice(index,1);
+            renderTask();
+        });
+
+    });
+
+};
+renderTask();
+
+let nextTaskId = 3;
+
+function addTask(){
+    const inputElement = document.querySelector('.js-text-input');
+    const title = inputElement.value;
+    const dateInputElement = document.querySelector('.js-date-input');
+    const dueDate = dateInputElement.value;
+    const priorityInputElement= document.querySelector('.js-priority-input');
+    const priority = priorityInputElement.value;
+    
+    tasklist.push({
+        id : nextTaskId,
+        title : title,
+        dueDate : dueDate,
+        priority : priority,
+        done : false
+    });
+
+    nextTaskId++;
+    inputElement.value = '';
+    renderTask();
+};
