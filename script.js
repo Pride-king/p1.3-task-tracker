@@ -12,11 +12,20 @@ const tasklist = [{
   done: true
 }];
 
+let currentFilter = 'all';
+
 function renderTask(){
     let taskTrackerHTML = '';
 
     for (let i = 0; i < tasklist.length; i++){
         const taskObject = tasklist[i];
+            if (currentFilter === 'done' && taskObject.done === false) {
+                continue;
+            }
+
+            if (currentFilter === 'active' && taskObject.done === true) {
+                continue;
+            }
         const title = taskObject.title;
         const dueDate = taskObject.dueDate;
         const priority = taskObject.priority;
@@ -75,6 +84,21 @@ function renderTask(){
     });
 
 };
+document.querySelector('.js-all-filter')
+.addEventListener('click', ()=>{
+    currentFilter = 'all';
+    renderTask();
+});
+document.querySelector('.js-active-filter')
+.addEventListener('click', ()=>{
+    currentFilter = 'active';
+    renderTask();
+});
+document.querySelector('.js-done-filter')
+.addEventListener('click', ()=>{
+    currentFilter = 'done';
+    renderTask();
+});
 renderTask();
 
 let nextTaskId = 3;
