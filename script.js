@@ -51,7 +51,7 @@ function renderTask(){
       
       ${isEditing
          ? `<div>
-           <button class="js-save-btn">Save</button>
+           <button class="save-btn js-save-btn" data-task-id="${taskObject.id}">Save</button>
        </div>
        <div>
            <button class="js-cancel-btn">Cancel</button>
@@ -97,6 +97,30 @@ function renderTask(){
                     editButton.addEventListener('click', () => {
                         const taskId = editButton.dataset.taskId;
                         editingTaskId = Number(taskId);
+                        renderTask();
+                    });
+                });
+
+                document.querySelectorAll('.js-save-btn')
+                .forEach((saveButton)=>{
+                    saveButton.addEventListener('click', ()=>{
+                        const newTitle = document.querySelector('.js-edit-title-input').value;
+                        const taskId = saveButton.dataset.taskId;
+                        for(let i =0; i<tasklist.length; i++){
+                            if(tasklist[i].id === Number(taskId)){
+                                tasklist[i].title = newTitle
+                                break;
+                            }
+                        }
+                        editingTaskId = null;
+                        renderTask();
+                    });
+                });
+
+                document.querySelectorAll('.js-cancel-btn')
+                .forEach((cancelButton)=>{
+                    cancelButton.addEventListener('click', ()=>{
+                        editingTaskId = null;
                         renderTask();
                     });
                 });
