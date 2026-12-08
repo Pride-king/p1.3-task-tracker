@@ -42,38 +42,40 @@ function renderTask() {
     const priority = taskObject.priority;
     const done = taskObject.done;
     const html = `
-        <div class="task-item">
-         <input type="checkbox" ${done ? "checked" : ""} class="js-task-checkbox" data-task-id="${taskObject.id}">
+  <div class="task-item">
 
-        <div class="task-details">
-          ${
-            isEditing
-              ? `<input type="text" value="${title}" class="js-edit-title-input">`
-              : `<div class="${done ? "completed" : ""}">${title}</div>`
-          }
-            <div>${overdue ? "Overdue · Due" : ""} ${dueDate}</div>
-        </div>
-      
+    <input type="checkbox" ${done ? "checked" : ""}
+      class="js-task-checkbox"
+      data-task-id="${taskObject.id}">
+
+    <div class="task-details">
+
       ${
         isEditing
-          ? `<div>
-           <button class="save-btn js-save-btn" data-task-id="${taskObject.id}">Save</button>
-       </div>
-       <div>
-           <button class="js-cancel-btn">Cancel</button>
-       </div>`
-          : `<div class="high">
-       ${priority}
-       </div>
-       <div>
-           <button class="edit-btn js-edit-btn" data-task-id="${taskObject.id}">Edit</button>
-       </div>
-       <div>
-           <button class="delete-btn js-delete-btn" data-task-id="${taskObject.id}">Delete</button>
-       </div>`
+          ? `<input type="text" value="${title}" class="js-edit-title-input">
+             <p class="error-message js-edit-error"></p>`
+          : `<div class="${done ? "completed" : ""}">${title}</div>`
       }
-        </div>
-        `;
+
+      <div class="task-meta">
+        <div>${overdue ? "Overdue · " : ""}Due ${dueDate}</div>
+        ${!isEditing ? `<div class="high">${priority}</div>` : ""}
+      </div>
+
+    </div>
+
+    <div class="task-actions">
+      ${
+        isEditing
+          ? `<button class="save-btn js-save-btn" data-task-id="${taskObject.id}">Save</button>
+             <button class="js-cancel-btn">Cancel</button>`
+          : `<button class="edit-btn js-edit-btn" data-task-id="${taskObject.id}">Edit</button>
+             <button class="delete-btn js-delete-btn" data-task-id="${taskObject.id}">Delete</button>`
+      }
+    </div>
+
+  </div>
+`;
     taskTrackerHTML += html;
   }
   // to display number of task on page
@@ -109,6 +111,13 @@ function renderTask() {
     saveButton.addEventListener("click", () => {
       const newTitle = document.querySelector(".js-edit-title-input").value;
       const taskId = saveButton.dataset.taskId;
+      const editError = document.querySelector(".js-edit-error");
+
+      if (newTitle.trim() === "") {
+        editError.textContent = "Please enter a task title.";
+        return;
+      }
+
       for (let i = 0; i < tasklist.length; i++) {
         if (tasklist[i].id === Number(taskId)) {
           tasklist[i].title = newTitle;
@@ -196,6 +205,13 @@ doneButton.addEventListener("click", () => {
 loadTasks();
 renderTask();
 
+document.querySelector(".js-text-input").addEventListener("input", () => {
+  document.querySelector(".js-title-error").textContent = "";
+});
+document.querySelector(".js-date-input").addEventListener("input", () => {
+  document.querySelector(".js-date-error").textContent = "";
+});
+
 function addTask() {
   const inputElement = document.querySelector(".js-text-input");
   const title = inputElement.value;
@@ -203,6 +219,20 @@ function addTask() {
   const dueDate = dateInputElement.value;
   const priorityInputElement = document.querySelector(".js-priority-input");
   const priority = priorityInputElement.value;
+  const titleError = document.querySelector(".js-title-error");
+  const dateError = document.querySelector(".js-date-error");
+  titleError.textContent = "";
+  dateError.textContent = "";
+
+  if (title.trim() === "") {
+    titleError.textContent = "Please enter a task title.";
+    return;
+  }
+
+  if (dueDate === "") {
+    dateError.textContent = "Please select a due date.";
+    return;
+  }
 
   tasklist.push({
     id: nextTaskId,
@@ -215,6 +245,7 @@ function addTask() {
   nextTaskId++;
   saveTasks();
   inputElement.value = "";
+  dateInputElement.value = "";
   renderTask();
 }
 

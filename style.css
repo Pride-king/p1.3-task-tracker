@@ -152,9 +152,51 @@ display: flex;
     gap: 19px;
 }
 
-.high{
-    background-color: #FCE7D6 ;
-    color: #A4470F;
-    padding: 5px;
-    border-radius: 8px;
+.input-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+}
+
+.error-message {
+  color: #d93025;
+  font-size: 12px;
+  min-height: 0;
+}
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  .task-tracker {
+    padding: 20px;
+    gap: 24px;
+  }
+
+  .task-input-grid {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .task-input-grid .input-group,
+  .task-input-grid .text-input,
+  .task-input-grid .date-input,
+  .task-input-grid .priority-input,
+  .task-input-grid .add-btn {
+    width: 100%;
+  }
+
+  .task-input-grid .text-input {
+    flex: none;
+  }
 }
