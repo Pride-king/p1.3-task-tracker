@@ -56,23 +56,25 @@ function renderTask() {
              <p class="error-message js-edit-error"></p>`
           : `<div class="${done ? "completed" : ""}">${title}</div>`
       }
+        <div class="task-meta">
+          <div>${overdue ? "Overdue · " : ""}Due ${dueDate}</div>
 
-      <div class="task-meta">
-        <div>${overdue ? "Overdue · " : ""}Due ${dueDate}</div>
-        ${!isEditing ? `<div class="high">${priority}</div>` : ""}
-      </div>
+          ${!isEditing ? `<div class="${priority.toLowerCase()} priority-mobile">${priority}</div>` : ""}
+        </div>
 
     </div>
 
     <div class="task-actions">
-      ${
-        isEditing
-          ? `<button class="save-btn js-save-btn" data-task-id="${taskObject.id}">Save</button>
-             <button class="js-cancel-btn">Cancel</button>`
-          : `<button class="edit-btn js-edit-btn" data-task-id="${taskObject.id}">Edit</button>
-             <button class="delete-btn js-delete-btn" data-task-id="${taskObject.id}">Delete</button>`
-      }
-    </div>
+   ${!isEditing ? `<div class="${priority.toLowerCase()} priority-desktop">${priority}</div>` : ""}
+
+  ${
+    isEditing
+      ? `<button class="save-btn js-save-btn" data-task-id="${taskObject.id}">Save</button>
+         <button class="js-cancel-btn">Cancel</button>`
+      : `<button class="edit-btn js-edit-btn" data-task-id="${taskObject.id}">Edit</button>
+         <button class="delete-btn js-delete-btn" data-task-id="${taskObject.id}">Delete</button>`
+  }
+</div>
 
   </div>
 `;
@@ -80,8 +82,8 @@ function renderTask() {
   }
   // to display number of task on page
   document.querySelector(".js-task-counter").textContent =
-    `${taskLeft} tasks left`;
-
+  `${taskLeft} ${taskLeft === 1 ? "task" : "tasks"} left`;
+  
   // to display task list on page
   document.querySelector(".js-task-list").innerHTML = taskTrackerHTML;
 
@@ -120,7 +122,7 @@ function renderTask() {
 
       for (let i = 0; i < tasklist.length; i++) {
         if (tasklist[i].id === Number(taskId)) {
-          tasklist[i].title = newTitle;
+         tasklist[i].title = newTitle.trim();
           saveTasks();
           break;
         }
@@ -173,7 +175,7 @@ function loadTasks() {
   nextTaskId = highestId + 1;
 }
 
-//program to update currentFilter and know which task to display and updated the selected class so the clicked filter button gets the green bacground
+// Filter tasks and update the selected button
 const allButton = document.querySelector(".js-all-filter");
 const activeButton = document.querySelector(".js-active-filter");
 const doneButton = document.querySelector(".js-done-filter");
@@ -271,24 +273,3 @@ function formatDate(dateString) {
   });
 }
 
-//document.querySelectorAll('.js-edit-btn')
-// .forEach((editButton) => {
-//  editButton.addEventListener('click', () => {
-// const inputElement = document.querySelector('.js-text-input');
-// const dateInputElement = document.querySelector('.js-date-input');
-// const priorityInputElement= document.querySelector('.js-priority-input');
-// const taskId = editButton.dataset.taskId;
-
-//  editingTaskId = Number(taskId);
-//  renderTask();
-
-// for(let i = 0; i < tasklist.length; i++){
-//     if(tasklist[i].id === Number(taskId)){
-//         inputElement.value = tasklist[i].title;
-//         dateInputElement.value = tasklist[i].dueDate;
-//         priorityInputElement.value = tasklist[i].priority;
-//         break;
-//     }
-// }
-//     });
-//  });
